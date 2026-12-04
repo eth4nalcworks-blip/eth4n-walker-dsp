@@ -369,40 +369,17 @@ a.product:hover .go { background: var(--orange); border-color: var(--orange); co
 .terms p { font-size: 15px; line-height: 1.7 }
 .terms b { margin-inline: .25em; font-weight: 500; white-space: nowrap }
 
-/* ---------- sow ---------- */
-.sow-head, .price-head {
+/* ---------- price head ---------- */
+.price-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: clamp(32px, 5vw, 56px);
 }
-.sow-head .panel-title, .price-head .panel-title { margin-bottom: 0; min-width: 0 }
-.sow-sub { display: block; margin-top: 14px; color: var(--mute) }
-.sow-open, .ask { flex: none; color: var(--fg); border-color: var(--line-strong); text-decoration: none }
-.sow-open:hover, .ask:hover { background: var(--fg); border-color: var(--fg); color: var(--bg) }
-.sow-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 152px;
-  padding: 24px;
-  border-radius: var(--r-lg);
-  background: var(--gray-900);
-  color: var(--orange);
-  text-decoration: none;
-  transition: background .2s;
-}
-.sow-card:hover { background: var(--gray-850) }
-.sow-card-name { font-weight: 500; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -.03em }
-.sow-card .circle { width: 48px; height: 48px; border-color: var(--gray-700); color: var(--orange) }
-.sow-card:hover .circle { background: var(--orange); border-color: var(--orange); color: var(--ink) }
-/* the hosted page embeds SOW and W GEN themselves (export_site.py): a dark tile
-   holding the frame, which each page sizes to its own height */
-.sow-frame, .app-frame { padding: clamp(8px, 1.4vw, 16px); border: 1px solid var(--plate-line); border-radius: var(--r-lg); background: var(--plate) }
-.sow-app { display: block; width: 100%; height: 46vw; border: 0; background: var(--plate); color-scheme: dark }
-.app-embed { display: block; width: 100%; height: 1200px; border: 0; background: var(--plate); color-scheme: dark }
+.price-head .panel-title { margin-bottom: 0; min-width: 0 }
+.ask { flex: none; color: var(--fg); border-color: var(--line-strong); text-decoration: none }
+.ask:hover { background: var(--fg); border-color: var(--fg); color: var(--bg) }
 
 /* ---------- works ---------- */
 /* The Spotify playlist and the SoundCloud page, right under the title, each under
@@ -512,7 +489,7 @@ a.tile:hover .circle { background: var(--orange); border-color: var(--orange); c
   @keyframes blink { 50% { opacity: .2 } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pill, .circle, .product, .plate-shot, .tile, .listen, .sow-card, .log-go { transition: none }
+  .pill, .circle, .product, .plate-shot, .tile, .listen, .log-go { transition: none }
   a.product:hover .plate-shot { transform: none }
 }
 
@@ -554,8 +531,6 @@ a.tile:hover .circle { background: var(--orange); border-color: var(--orange); c
       <button type="button" class="tab pill label" role="tab" id="tab-home" aria-controls="home" aria-selected="true">Home</button>
       <button type="button" class="tab pill label" role="tab" id="tab-walker" aria-controls="walker" aria-selected="false" tabindex="-1">Walker<span class="tab-more"> dsp</span></button>
       <button type="button" class="tab pill label" role="tab" id="tab-price" aria-controls="price" aria-selected="false" tabindex="-1">Price</button>
-      <button type="button" class="tab pill label" role="tab" id="tab-sow" aria-controls="sow" aria-selected="false" tabindex="-1">SOW</button>
-      <button type="button" class="tab pill label" role="tab" id="tab-wgen" aria-controls="wgen" aria-selected="false" tabindex="-1">W GEN</button>
       <button type="button" class="tab pill label" role="tab" id="tab-works" aria-controls="works" aria-selected="false" tabindex="-1">Works</button>
       <button type="button" class="tab pill label" role="tab" id="tab-about" aria-controls="about" aria-selected="false" tabindex="-1">About</button>
     </div>
@@ -731,24 +706,6 @@ a.tile:hover .circle { background: var(--orange); border-color: var(--orange); c
     </ul>
   </section>
 
-  <!-- SOW -->
-  <section class="panel wrap" id="sow" role="tabpanel" aria-labelledby="tab-sow" hidden>
-    <div class="sow-head">
-      <h2 class="panel-title display">SOW<span class="sow-sub label">SIREN Lite</span></h2>
-      <a class="sow-open pill label" href="sow/" target="_blank" rel="noopener">Full screen ↗</a>
-    </div>
-    <div class="sow-frame"><iframe class="sow-app" data-src="sow/?embed" title="SOW — SIREN Lite" allow="autoplay; midi; fullscreen"></iframe></div>
-  </section>
-
-  <!-- W GEN (the MORPHEUS engine) -->
-  <section class="panel wrap" id="wgen" role="tabpanel" aria-labelledby="tab-wgen" hidden>
-    <div class="sow-head">
-      <h2 class="panel-title display">W GEN<span class="sow-sub label">Wavetable generator</span></h2>
-      <a class="sow-open pill label" id="wgen-open" href="wgen/" target="_blank" rel="noopener">Full screen ↗</a>
-    </div>
-    <div class="app-frame"><iframe class="app-embed" data-src="wgen/?embed" title="W GEN" allow="autoplay; midi; fullscreen"></iframe></div>
-  </section>
-
   <!-- WORKS -->
   <section class="panel wrap" id="works" role="tabpanel" aria-labelledby="tab-works" hidden>
     <h2 class="panel-title display">Works</h2>
@@ -845,7 +802,6 @@ a.tile:hover .circle { background: var(--orange); border-color: var(--orange); c
 
   function select(id, { focus = false, scroll = true } = {}) {
     if (id === 'history') id = 'works';   // the tab was called History before
-    if (id === 'morpheus') id = 'wgen';   // ...and this one MORPHEUS
     if (id === 'links') id = 'about';     // ...and this one Links
     if (!ids.includes(id)) return;
     tabs.forEach(t => {
@@ -877,43 +833,6 @@ a.tile:hover .circle { background: var(--orange); border-color: var(--orange); c
   window.addEventListener('hashchange', () => select(location.hash.slice(1)));
   select(location.hash.slice(1), { scroll: false });
 })();
-
-// SOW and W GEN: each page loads the first time its tab is shown, sizes its
-// frame to its own height, and is told to let go of any held notes when the tab
-// is left. While the tab is shown, the computer keys play it even when the focus
-// is on this page (the tab button just clicked, say): they are passed into the
-// frame. `ns` is the key the page's messages carry ({ sow: ... }, { morpheus: ... }).
-function embedApp(panelId, frameSel, ns, guess) {
-  const panel = document.getElementById(panelId);
-  const frame = panel && panel.querySelector(frameSel);
-  if (!frame) return;
-  const tell = (m) => frame.contentWindow.postMessage({ [ns]: m.t, ...m.rest }, '*');
-  window.addEventListener('message', (e) => {
-    if (e.source === frame.contentWindow && e.data && e.data[ns] === 'height') frame.style.height = e.data.h + 'px';
-  });
-  const sync = () => {
-    if (panel.hidden) {
-      if (frame.src) tell({ t: 'hide' });
-      return;
-    }
-    if (!frame.src) { frame.src = frame.dataset.src; guess(frame); }
-  };
-  new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-  sync();
-
-  const typing = t => t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-  const pass = e => {
-    if (panel.hidden || !frame.src) return;
-    if (e.type === 'keydown' && (typing(e.target) || e.metaKey || e.ctrlKey || e.altKey)) return;
-    tell({ t: e.type, rest: { code: e.code, repeat: e.repeat } });
-  };
-  window.addEventListener('keydown', pass);
-  window.addEventListener('keyup', pass);
-  // a key held as the focus leaves this page never sends its keyup here
-  window.addEventListener('blur', () => { if (frame.src) tell({ t: 'keys-lost' }); });
-}
-embedApp('sow', '.sow-app', 'sow', (f) => { f.style.height = Math.round(f.clientWidth * 330 / 1000 + 132) + 'px'; });
-embedApp('wgen', '.app-embed', 'morpheus', () => {});
 
 // About: copy the mail address. If the clipboard is refused, select the text
 // so the viewer can copy it themselves.
